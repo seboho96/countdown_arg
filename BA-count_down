@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Countdown to besitos</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #74acdf 0%, #ffffff 50%, #74acdf 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    color: #1a3a5c;
+    overflow-x: hidden;
+  }
+
+  .container {
+    text-align: center;
+    max-width: 900px;
+    width: 100%;
+  }
+
+  .flag {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: wave 3s ease-in-out infinite;
+    display: inline-block;
+  }
+
+  @keyframes wave {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+  }
+
+  h1 {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 300;
+    margin-bottom: 0.5rem;
+    letter-spacing: 1px;
+  }
+
+  .subtitle {
+    font-size: 1.1rem;
+    color: #5a7a9c;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  .countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .unit {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 1.5rem 0.5rem;
+    box-shadow: 0 8px 32px rgba(116, 172, 223, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    transition: transform 0.3s ease;
+  }
+
+  .unit:hover { transform: translateY(-4px); }
+
+  .number {
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 700;
+    color: #1a3a5c;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #5a7a9c;
+    margin-top: 0.75rem;
+    font-weight: 500;
+  }
+
+  .destination {
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 12px;
+    padding: 1.5rem;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+  }
+
+  .destination .date {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #1a3a5c;
+    margin-bottom: 0.3rem;
+  }
+
+  .destination .tz {
+    font-size: 0.9rem;
+    color: #5a7a9c;
+  }
+
+  .arrived {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #1a3a5c;
+    padding: 2rem;
+  }
+
+  @media (max-width: 500px) {
+    .countdown { grid-template-columns: repeat(2, 1fr); }
+    .unit { padding: 1rem 0.5rem; }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="flag">🇦🇷</div>
+    <h1>Countdown to Argentina</h1>
+    <p class="subtitle">CASI CASI CASI</p>
+
+    <div id="countdown" class="countdown">
+      <div class="unit">
+        <div class="number" id="days">--</div>
+        <div class="label">Days</div>
+      </div>
+      <div class="unit">
+        <div class="number" id="hours">--</div>
+        <div class="label">Hours</div>
+      </div>
+      <div class="unit">
+        <div class="number" id="minutes">--</div>
+        <div class="label">Minutes</div>
+      </div>
+      <div class="unit">
+        <div class="number" id="seconds">--</div>
+        <div class="label">Seconds</div>
+      </div>
+    </div>
+
+    <div class="destination">
+      <div class="date">Wednesday, August 5, 2026 · 21:50</div>
+      <div class="tz">Buenos Aires local time (ART, UTC−3)</div>
+    </div>
+  </div>
+
+<script>
+  // Target: August 5, 2026 at 21:50 Argentina time (UTC-3)
+  // In UTC that is August 6, 2026 at 00:50
+  const target = new Date(Date.UTC(2026, 7, 6, 0, 50, 0));
+
+  const $ = (id) => document.getElementById(id);
+  const pad = (n) => String(n).padStart(2, "0");
+
+  function tick() {
+    const now = new Date();
+    const diff = target - now;
+
+    if (diff <= 0) {
+      document.getElementById("countdown").outerHTML =
+        '<div class="arrived">🎉 ¡Bienvenido a Argentina! 🎉</div>';
+      return;
+    }
+
+    const days = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const minutes = Math.floor((diff % 3600000) / 60000);
+    const seconds = Math.floor((diff % 60000) / 1000);
+
+    $("days").textContent = days;
+    $("hours").textContent = pad(hours);
+    $("minutes").textContent = pad(minutes);
+    $("seconds").textContent = pad(seconds);
+  }
+
+  tick();
+  setInterval(tick, 1000);
+</script>
+</body>
+</html>
